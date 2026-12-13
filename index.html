@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light" data-font="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7c4dff">
+  <meta name="description" content="GemBox 互動式 Gem 教學寶庫：瀏覽、搜尋、收藏與複製 123 個 Gemini Gem 的完整指令，並透過學習教室學會打造自己的 Gem。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GemBox">
+  <meta property="og:title" content="GemBox · 我的 Gem 寶庫">
+  <meta property="og:description" content="互動式 Gem 教學寶庫：瀏覽、搜尋、複製 123 個 Gemini Gem 指令。">
+  <meta property="og:image" content="assets/icon-512.png">
+  <title>GemBox · 我的 Gem 寶庫</title>
+  <link rel="icon" href="assets/gem.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* 在第一次繪製前套用色系、字體與版面，避免畫面閃爍 */
+    (function () {
+      var s = {};
+      try { s = JSON.parse(localStorage.getItem('gemBox.settings')) || {}; } catch (e) {}
+      var r = document.documentElement;
+      var dark = s.theme === 'dark' || ((!s.theme || s.theme === 'system') && matchMedia('(prefers-color-scheme: dark)').matches);
+      r.dataset.theme = dark ? 'dark' : 'light';
+      r.dataset.font = s.font || 'standard';
+      r.lang = s.lang === 'en' ? 'en' : 'zh-Hant';
+      window.applyLayout = function (o) {
+        var vw = Math.min(window.innerWidth, (window.screen && screen.width) || window.innerWidth), vh = window.innerHeight;
+        var dev = o.device || 'auto', lay = o.layout || 'auto';
+        var W = { phone: { portrait: 430, landscape: 860 }, tablet: { portrait: 820, landscape: 1180 }, desktop: { portrait: 980, landscape: 1360 } };
+        var orient = lay !== 'auto' ? lay : (dev === 'phone' ? 'portrait' : (vw >= vh ? 'landscape' : 'portrait'));
+        var target = dev !== 'auto' ? W[dev][orient] : (lay === 'portrait' ? 900 : lay === 'landscape' ? 1500 : 1320);
+        var eff = Math.min(vw, target);
+        var mode = dev !== 'auto' ? dev : (eff < 640 ? 'phone' : eff < 1024 ? 'tablet' : 'desktop');
+        r.dataset.mode = mode;
+        r.dataset.orient = orient;
+        r.dataset.framed = String(dev !== 'auto' && target < vw - 24);
+        r.style.setProperty('--app-w', target + 'px');
+        r.style.setProperty('--wrap', (dev === 'auto' ? target : 1320) + 'px');
+      };
+      window.applyLayout(s);
+    })();
+  </script>
+  <script defer src="js/gems.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <div class="app" id="app">
+    <header class="topbar" id="topbar">
+      <div class="wrap bar">
+        <a class="brand" href="#explore" aria-label="GemBox">
+          <img src="assets/gem.svg" alt="" width="42" height="42"><span>Gem<b>Box</b></span>
+        </a>
+        <nav class="tabs" id="tabs"></nav>
+        <div class="actions">
+          <button id="btn-random" class="icon-btn rainbow"></button>
+          <button id="btn-sound" class="icon-btn"></button>
+          <button id="btn-settings" class="icon-btn settings-btn"></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- 探索／收藏／最近瀏覽 -->
+      <div id="view-library" class="view">
+        <section class="hero" id="hero">
+          <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+          <div class="wrap hero-grid">
+            <div class="hero-text">
+              <p class="eyebrow" id="hero-eyebrow"></p>
+              <h1 id="hero-title"></h1>
+              <p class="lead" id="hero-lead"></p>
+              <div class="search" id="search-box">
+                <span class="search-icon" id="search-icon"></span>
+                <input type="search" id="query" autocomplete="off" maxlength="200" enterkeyhint="search"
+                  role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+                <button id="clear" class="clear" hidden></button>
+                <kbd>/</kbd>
+                <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+              </div>
+              <div class="hot" id="hot"></div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-card">
+                <img src="assets/sky.webp" alt="" width="2172" height="724" fetchpriority="high">
+                <i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i>
+              </div>
+              <span class="bubble c1">📚</span><span class="bubble c2">🎨</span><span class="bubble c3">⚡</span>
+              <span class="bubble c4">💻</span><span class="bubble c5">✍️</span><span class="bubble c6">🧭</span>
+            </div>
+          </div>
+          <div class="wrap"><div class="stats" id="stats"></div></div>
+        </section>
+
+        <section class="page-head" id="page-head" hidden></section>
+
+        <div class="filters-bar" id="filters-bar">
+          <div class="wrap"><div id="filters" class="filters" role="group"></div></div>
+        </div>
+
+        <section class="wrap library" aria-labelledby="heading">
+          <div class="toolbar">
+            <h2 id="heading" aria-live="polite"></h2>
+            <div class="tools">
+              <label class="sort"><span class="sort-ico"></span><select id="sort"></select><span class="sort-arrow"></span></label>
+              <div class="views" role="group"><button id="view-grid"></button><button id="view-list"></button></div>
+            </div>
+          </div>
+          <div id="cards" class="cards"></div>
+          <div id="more" class="more"></div>
+        </section>
+      </div>
+
+      <!-- 學習教室 -->
+      <div id="view-learn" class="view" hidden></div>
+    </main>
+
+    <footer class="footer" id="footer"></footer>
+  </div>
+
+  <nav class="bottom-nav" id="bottom-nav"></nav>
+  <button id="top" class="fab" hidden></button>
+
+  <dialog id="reader" aria-labelledby="gem-title"></dialog>
+  <dialog id="prefs" aria-labelledby="prefs-title"></dialog>
+  <dialog id="lucky" aria-labelledby="lucky-title"></dialog>
+  <dialog id="manual" aria-labelledby="manual-title"></dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
+  <canvas id="fx" aria-hidden="true" popover="manual"></canvas>
+  <noscript><p class="noscript">請啟用 JavaScript 以瀏覽 Gem 寶庫。</p></noscript>
+</body>
+</html>

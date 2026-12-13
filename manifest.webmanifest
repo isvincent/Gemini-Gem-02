@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "GemBox · 我的 Gem 寶庫",
+  "short_name": "GemBox",
+  "description": "互動式 Gem 教學寶庫：瀏覽、搜尋、收藏與複製 Gemini Gem 指令，並學會打造自己的 Gem。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f5f6ff",
+  "theme_color": "#7c4dff",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/gem.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "探索 Gem", "short_name": "探索", "url": "./index.html#explore", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "學習教室", "short_name": "學習", "url": "./index.html#learn", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "我的收藏", "short_name": "收藏", "url": "./index.html#saved", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
